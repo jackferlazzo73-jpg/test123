@@ -39,7 +39,7 @@ param(
   [string]$DataFile,
   [switch]$NewPassword,
   [Security.SecureString]$Password,
-  [string]$RepoDir = $PSScriptRoot,
+  [string]$RepoDir,
   [string]$GitHubRepo = 'jackferlazzo73-jpg/test123',
   [string]$Adb = 'C:\Program Files\Unity\Hub\Editor\6000.6.8f1\Editor\Data\PlaybackEngines\AndroidPlayer\SDK\platform-tools\adb.exe',
   [string]$Package = 'com.frostline.hockey',
@@ -49,6 +49,9 @@ param(
 Set-StrictMode -Version 2
 $ErrorActionPreference = 'Stop'
 $Utf8 = New-Object System.Text.UTF8Encoding($false)
+# Windows PowerShell 5.1 leaves $PSScriptRoot empty inside param() defaults, so work out the folder here.
+if (-not $RepoDir) { $RepoDir = $PSScriptRoot }
+if (-not $RepoDir) { $RepoDir = Split-Path -Parent $MyInvocation.MyCommand.Path }
 
 $DataDir   = Join-Path $RepoDir 'data'
 $LocalDir  = Join-Path $RepoDir '.local'
