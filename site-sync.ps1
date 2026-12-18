@@ -275,11 +275,12 @@ if ($info -and -not $NewPassword) {
     try { $null = Unprotect-Bytes $oldKey $info.check } catch { Fail 'That is not the current site password.' }
     Say 'Current password OK. Now choose the new one.'
   } else {
-    Say 'First run: choose the site password. Use a long one (4+ random words); anyone with it can read the site.'
+    Say 'First run: choose the site password (at least 4 characters). Anyone with it can read the site.'
   }
   $sec = Read-Secure 'New site password'
   if (-not $Password) {
-    if ($sec.Length -lt 10) { Fail 'Use at least 10 characters.' }
+    if ($sec.Length -lt 4) { Fail 'Use at least 4 characters.' }
+    if ($sec.Length -lt 10) { Say 'Note: a short password is easy to guess; the site data is public on GitHub, only locked by this password.' }
     $again = Read-Host -Prompt 'Type it again' -AsSecureString
     if (-not (Test-SameSecure $sec $again)) { Fail 'The two passwords did not match. Nothing changed.' }
   }
