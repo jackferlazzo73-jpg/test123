@@ -1,0 +1,7 @@
+# Plain (unencrypted) files must never be committed.
+.local/
+sample-data/
+test/
+*.plain.json
+site-data.json
+schedule-edits.json

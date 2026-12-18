@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self' https://api.github.com http://localhost:* http://127.0.0.1:*; base-uri 'none'; form-action 'none'">
+<title>test123</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div id="lock" class="lock" hidden>
+  <form id="lockForm" class="lock-card" autocomplete="off">
+    <div class="brand big">test123</div>
+    <p class="muted">Rockets Training Complex</p>
+    <label for="pw">Password</label>
+    <input id="pw" type="password" autocomplete="current-password" required autofocus>
+    <label class="check"><input id="remember" type="checkbox"> Remember on this device</label>
+    <button type="submit" id="unlockBtn">Unlock</button>
+    <p id="lockMsg" class="msg" role="alert"></p>
+    <p class="fine">Everything on this site is encrypted. The password never leaves your browser.</p>
+  </form>
+</div>
+
+<div id="app" hidden>
+  <header class="top">
+    <a class="brand" href="#/schedule">test123</a>
+    <nav id="nav">
+      <a href="#/schedule" data-page="schedule">Complex</a>
+      <a href="#/rockets" data-page="rockets">Rockets</a>
+      <a href="#/jr/8U" data-page="jr">Jr. Rockets</a>
+      <a href="#/leagues" data-page="leagues">Leagues</a>
+      <a href="#/settings" data-page="settings" title="Settings">&#9881;</a>
+    </nav>
+  </header>
+  <div id="banner" class="banner" hidden></div>
+  <main id="main"></main>
+  <footer class="foot"><span id="dataStamp"></span> <button id="lockBtn" class="linkish" type="button">Lock</button></footer>
+</div>
+
+<dialog id="dlg">
+  <form id="dlgForm" method="dialog">
+    <h3 id="dlgTitle"></h3>
+    <div id="dlgBody"></div>
+    <p id="dlgMsg" class="msg"></p>
+    <div class="row end">
+      <button type="button" id="dlgCancel" class="ghost">Close</button>
+      <button type="submit" id="dlgOk">Save</button>
+    </div>
+  </form>
+</dialog>
+
+<script src="js/crypto.js"></script>
+<script src="js/github.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
